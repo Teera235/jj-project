@@ -42,13 +42,13 @@ pip install pyserial pandas matplotlib scipy mplcursors
 python "PY plan/STA StandTest.py"     # live recording, set the COM port first
 python analysis.py                   # pick a CSV to analyse
 ```
-Upload `main.ino` to the Arduino and calibrate with `HX711_calibration` before the first test.
+Upload `main.ino` to the Arduino and calibrate the HX711 (see `HX711_calibration 9564.3564.cc` and `XFW - HX711.py`) before the first test.
 
 ## Repository layout
 
 ```
 main.ino                    Arduino + HX711 firmware
-HX711_calibration .../      calibration sketch
+HX711_calibration ...cc     HX711 calibration code
 PY plan/                    live recording app, resampling script
 analysis.py                 thrust curve and total impulse
 serial_weight_monitor.py    simple serial monitor
@@ -58,7 +58,7 @@ serial_weight_monitor.py    simple serial monitor
 
 - The load cell reports kilograms, so total impulse comes out in kg·s. Multiplying by 9.81 gives the standard N·s used to classify motors.
 - The serial port is hardcoded as COM5.
-- A packaged Windows build used to sit in the repository; binaries belong in GitHub Releases instead.
+- A packaged Windows build used to sit in the repository. It has been removed; binaries belong in GitHub Releases.
 
 ## Credits
 
